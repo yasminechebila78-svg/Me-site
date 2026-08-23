@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon petit monde 🌙</title>
+
+    <style>
+
+        /* =========================
+           STYLE GENERAL
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background: #050d1c;
+            color: #eaf5ff;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           ETOILES
+        ========================= */
+
+        .etoile {
+            position: fixed;
+
+            width: 3px;
+            height: 3px;
+
+            background: white;
+            border-radius: 50%;
+
+            box-shadow: 0 0 10px #8fc7ff;
+
+            animation: scintiller 3s infinite alternate;
+
+            z-index: -1;
+        }
+
+        @keyframes scintiller {
+
+            from {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.8);
+            }
+
+        }
+
+
+        /* =========================
+           BOUTON PERSONNALISER
+        ========================= */
+
+        #ouvrirPersonnalisation {
+
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            z-index: 1000;
+
+            padding: 12px 18px;
+
+            border: 1px solid #5aa9ff;
+            border-radius: 20px;
+
+            background: #0d2038;
+            color: white;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        #ouvrirPersonnalisation:hover {
+
+            background: #183b63;
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+
+            min-height: 80vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #142e52,
+                    #071426 60%,
+                    #050d1c
+                );
+        }
+
+
+        header h1 {
+
+            font-size: 55px;
+
+            margin: 0;
+
+            color: #eaf5ff;
+
+            text-shadow:
+                0 0 10px #5aa9ff,
+                0 0 30px #315d91;
+        }
+
+
+        header p {
+
+            font-size: 20px;
+
+            color: #a9d6ff;
+
+            margin-top: 20px;
+        }
+
+
+        /* =========================
+           SECTION GOUTS
+        ========================= */
+
+        section {
+
+            padding: 70px 8%;
+        }
+
+
+        section h2 {
+
+            text-align: center;
+
+            font-size: 40px;
+
+            margin-bottom: 45px;
+
+            color: #b9dcff;
+        }
+
+
+        .gouts {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* =========================
+           CARTES
+        ========================= */
+
+        .carte {
+
+            background: rgba(13, 32, 56, 0.9);
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            border: 1px solid #1d4268;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.4);
+
+            transition: 0.3s;
+        }
+
+
+        .carte:hover {
+
+            transform:
+                translateY(-10px)
+                scale(1.02);
+
+            border-color: #5aa9ff;
+
+            box-shadow:
+                0 15px 40px
+                rgba(70,150,255,0.25);
+        }
+
+
+        .emoji {
+
+            font-size: 50px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .carte h3 {
+
+            color: #8fc7ff;
+
+            font-size: 24px;
+        }
+
+
+        .carte p {
+
+            color: #c5d8eb;
+
+            min-height: 45px;
+        }
+
+
+        /* =========================
+           LECTEUR MUSIQUE
+        ========================= */
+
+        .musique {
+
+            text-align: center;
+
+            margin-top: 60px;
+        }
+
+
+        audio {
+
+            width: 100%;
+
+            max-width: 500px;
+        }
+
+
+        /* =========================
+           PANNEAU PERSONNALISATION
+        ========================= */
+
+        #panneau {
+
+            display: none;
+
+            position: fixed;
+
+            top: 70px;
+
+            right: 20px;
+
+            width: 320px;
+
+            max-height: 80vh;
+
+            overflow-y: auto;
+
+            padding: 25px;
+
+            border-radius: 25px;
+
+            background: #0a1a2e;
+
+            border:
+                1px solid #5aa9ff;
+
+            box-shadow:
+                0 15px 50px
+                rgba(0,0,0,0.7);
+
+            z-index: 999;
+        }
+
+
+        #panneau h2 {
+
+            font-size: 25px;
+
+            margin-top: 0;
+        }
+
+
+        #panneau label {
+
+            display: block;
+
+            margin-top: 18px;
+
+            margin-bottom: 7px;
+
+            color: #9ed1ff;
+        }
+
+
+        #panneau input {
+
+            width: 100%;
+
+            padding: 11px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 10px;
+
+            background: #162d48;
+
+            color: white;
+        }
+
+
+        #panneau input::placeholder {
+
+            color: #8aa4bc;
+        }
+
+
+        #enregistrer {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background: #4c9fff;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        #enregistrer:hover {
+
+            background: #76b8ff;
+
+            transform: scale(1.03);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 30px;
+
+            background: #030914;
+
+            color: #8fbce0;
+        }
+
+
+        /* =========================
+           TELEPHONE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+
+                font-size: 38px;
+            }
+
+
+            .gouts {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            #panneau {
+
+                width: calc(100% - 40px);
+
+                right: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         ETOILES
+    ========================= -->
+
+    <div class="etoile" style="top:10%; left:15%;"></div>
+    <div class="etoile" style="top:20%; left:35%;"></div>
+    <div class="etoile" style="top:15%; left:70%;"></div>
+    <div class="etoile" style="top:30%; left:85%;"></div>
+    <div class="etoile" style="top:45%; left:20%;"></div>
+    <div class="etoile" style="top:50%; left:60%;"></div>
+    <div class="etoile" style="top:65%; left:10%;"></div>
+    <div class="etoile" style="top:70%; left:80%;"></div>
+    <div class="etoile" style="top:85%; left:40%;"></div>
+    <div class="etoile" style="top:90%; left:90%;"></div>
+
+
+    <!-- =========================
+         BOUTON
+    ========================= -->
+
+    <button id="ouvrirPersonnalisation">
+        ⚙️ Personnaliser
+    </button>
+
+
+    <!-- =========================
+         PANNEAU
+    ========================= -->
+
+    <div id="panneau">
+
+        <h2>⚙️ Personnaliser</h2>
+
+        <label>🎧 Musique</label>
+        <input
+            id="musique"
+            type="text"
+            placeholder="Ex : Funk, Electro..."
+        >
+
+
+        <label>🎌 Anime</label>
+        <input
+            id="anime"
+            type="text"
+            placeholder="Ex : SNK, MHA..."
+        >
+
+
+        <label>🎮 Jeux</label>
+        <input
+            id="jeux"
+            type="text"
+            placeholder="Mes jeux préférés"
+        >
+
+
+        <label>🍜 Nourriture</label>
+        <input
+            id="nourriture"
+            type="text"
+            placeholder="Mes plats préférés"
+        >
+
+
+        <label>🎨 Couleurs</label>
+        <input
+            id="couleurs"
+            type="text"
+            placeholder="Mes couleurs préférées"
+        >
+
+
+        <label>🌸 Autres</label>
+        <input
+            id="autres"
+            type="text"
+            placeholder="Mes passions..."
+        >
+
+
+        <button id="enregistrer">
+            💾 Enregistrer
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         ACCUEIL
+    ========================= -->
+
+    <header>
+
+        <h1>
+            Bienvenue dans mon petit monde 🌙
+        </h1>
+
+        <p>
+            Un petit univers qui me ressemble ✨
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         GOUTS
+    ========================= -->
+
+    <section>
+
+        <h2>
+            🌌 Mes goûts
+        </h2>
+
+
+        <div class="gouts">
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🎧
+                </div>
+
+                <h3>
+                    Musique
+                </h3>
+
+                <p id="texteMusique">
+                    Mes artistes et styles préférés
+                </p>
+
+            </div>
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🎌
+                </div>
+
+                <h3>
+                    Anime
+                </h3>
+
+                <p id="texteAnime">
+                    Mes anime et personnages préférés
+                </p>
+
+            </div>
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🎮
+                </div>
+
+                <h3>
+                    Jeux
+                </h3>
+
+                <p id="texteJeux">
+                    Mes jeux préférés
+                </p>
+
+            </div>
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🍜
+                </div>
+
+                <h3>
+                    Nourriture
+                </h3>
+
+                <p id="texteNourriture">
+                    Mes plats préférés
+                </p>
+
+            </div>
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🎨
+                </div>
+
+                <h3>
+                    Couleurs
+                </h3>
+
+                <p id="texteCouleurs">
+                    Mes couleurs préférées
+                </p>
+
+            </div>
+
+
+            <div class="carte">
+
+                <div class="emoji">
+                    🌸
+                </div>
+
+                <h3>
+                    Autres
+                </h3>
+
+                <p id="texteAutres">
+                    Mes passions et petites obsessions
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             MUSIQUE
+        ========================= -->
+
+        <div class="musique">
+
+            <h2>
+                🎧 Ma musique
+            </h2>
+
+            <audio controls>
+
+                <source
+                    src="musique.mp3"
+                    type="audio/mpeg"
+                >
+
+                Ton navigateur ne peut pas
+                lire cette musique.
+
+            </audio>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        Fait avec 💙 et beaucoup de créativité ✨
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+
+        /* =========================
+           OUVRIR LE PANNEAU
+        ========================= */
+
+        const bouton =
+            document.getElementById(
+                "ouvrirPersonnalisation"
+            );
+
+        const panneau =
+            document.getElementById(
+                "panneau"
+            );
+
+
+        bouton.addEventListener(
+            "click",
+            function() {
+
+                if (
+                    panneau.style.display
+                    === "block"
+                ) {
+
+                    panneau.style.display
+                        = "none";
+
+                } else {
+
+                    panneau.style.display
+                        = "block";
+                }
+
+            }
+        );
+
+
+        /* =========================
+           CHAMPS
+        ========================= */
+
+        const champs = {
+
+            musique:
+                document.getElementById(
+                    "musique"
+                ),
+
+            anime:
+                document.getElementById(
+                    "anime"
+                ),
+
+            jeux:
+                document.getElementById(
+                    "jeux"
+                ),
+
+            nourriture:
+                document.getElementById(
+                    "nourriture"
+                ),
+
+            couleurs:
+                document.getElementById(
+                    "couleurs"
+                ),
+
+            autres:
+                document.getElementById(
+                    "autres"
+                )
+        };
+
+
+        /* =========================
+           TEXTES DES CARTES
+        ========================= */
+
+        const textes = {
+
+            musique:
+                document.getElementById(
+                    "texteMusique"
+                ),
+
+            anime:
+                document.getElementById(
+                    "texteAnime"
+                ),
+
+            jeux:
+                document.getElementById(
+                    "texteJeux"
+                ),
+
+            nourriture:
+                document.getElementById(
+                    "texteNourriture"
+                ),
+
+            couleurs:
+                document.getElementById(
+                    "texteCouleurs"
+                ),
+
+            autres:
+                document.getElementById(
+                    "texteAutres"
+                )
+        };
+
+
+        /* =========================
+           CHARGER LES DONNEES
+        ========================= */
+
+        function chargerDonnees() {
+
+            Object.keys(champs).forEach(
+                function(cle) {
+
+                    const valeur =
+                        localStorage.getItem(
+                            cle
+                        );
+
+                    if (valeur) {
+
+                        champs[cle].value =
+                            valeur;
+
+                        textes[cle].textContent =
+                            valeur;
+                    }
+
+                }
+            );
+        }
+
+
+        /* =========================
+           ENREGISTRER
+        ========================= */
+
+        document
+            .getElementById("enregistrer")
+            .addEventListener(
+                "click",
+                function() {
+
+
+                    Object.keys(champs)
+                        .forEach(
+                            function(cle) {
+
+                                const valeur =
+                                    champs[cle]
+                                    .value;
+
+                                localStorage.setItem(
+                                    cle,
+                                    valeur
+                                );
+
+
+                                if (
+                                    valeur.trim()
+                                    !== ""
+                                ) {
+
+                                    textes[cle]
+                                        .textContent =
+                                        valeur;
+
+                                }
+
+                            }
+                        );
+
+
+                    alert(
+                        "✨ Tes goûts ont été enregistrés !"
+                    );
+
+
+                    panneau.style.display =
+                        "none";
+
+                }
+            );
+
+
+        /* =========================
+           DEMARRAGE
+        ========================= */
+
+        chargerDonnees();
+
+
+    </script>
+
+
+</body>
+
+</html>
